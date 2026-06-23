@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f1115;
+    color: #fff;
+    overflow: hidden; /* يمنع التمرير اليدوي ليعتمد الموقع كلياً على حركة الزر الفخمة */
+}
+
+/* زر التنقل الثابت بالأسفل */
+.navigation-dock {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+}
+
+.nav-trigger-btn {
+    padding: 18px 45px;
+    background: #ffcc00;
+    color: #111;
+    border: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 204, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.nav-trigger-btn:hover {
+    background: #fff;
+    transform: scale(1.05);
+}
+
+/* تنسيق الأقسام */
+.page-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none; /* مخفي تماماً لتتحكم به الجافا سكريبت */
+    padding: 40px;
+    overflow-y: auto; /* يسمح بالتمرير داخل القسم فقط إذا كانت الشاشة صغيرة */
+}
+
+.page-section.active-section {
+    display: block;
+}
+
+/* سكشن الهيرو والفيديو */
+#heroSection {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.hero-content { z-index: 1; }
+.hero-content h1 { font-size: 5rem; letter-spacing: 5px; text-transform: uppercase; font-weight: 900; color: #ffcc00; }
+.hero-content p { font-size: 1.8rem; margin-top: 10px; color: #e0e0e0; }
+
+/* العناوين والحاويات */
+.section-header { text-align: center; margin-bottom: 40px; margin-top: 40px; }
+.section-header h2 { font-size: 3rem; color: #ffcc00; }
+.section-header .subtitle { color: #aaa; margin-top: 5px; }
+
+.rooms-container, .grid-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 120px auto;
+}
+
+/* 🌟 تأثيرات التطاير الاحترافية (تعديل لضمان السلاسة التامة) */
+.animation-element {
+    opacity: 0;
+    transform: translateY(100px) rotate(5deg) scale(0.9);
+    transition: opacity 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.15), 
+                transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+
+/* كلاس الطيران والظهور */
+.animation-element.fly-in {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+}
+
+/* كلاس الطيران والاختفاء */
+.animation-element.fly-out {
+    opacity: 0;
+    transform: translateY(-80px) rotate(-5deg) scale(0.9);
+}
+
+/* تصميم الكروت والمربعات */
+.room-card, .service-box, .offer-card, .review-box {
+    background: #1a1d24;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    width: 340px;
+    text-align: center;
+}
+
+.room-card img { width: 100%; height: 180px; object-fit: cover; }
+.room-info { padding: 20px; }
+.room-info h3, .service-box h3, .offer-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.price, .offer-price { font-size: 1.5rem; color: #ffcc00; font-weight: bold; }
+
+.service-box, .offer-card, .review-box { padding: 30px; width: 260px; }
+.service-box .icon { font-size: 2.5rem; margin-bottom: 10px; }
+.offer-card { width: 380px; }
+.review-box { width: 420px; text-align: left; }
+.review-box .stars { margin-bottom: 10px; }
+.review-box h4 { margin-top: 10px; color: #ffcc00; }
+
+.room-card:hover { transform: translateY(-10px) !important; }
